@@ -31,6 +31,11 @@ const app = new App({
         await say("whats so funny !? >> i wanna listen it too !!! :cat-ok: ")
     })
 
+    app.command("/billiepheus", async ({ ack, respond }) => {
+        await ack(); 
+        await respond("Yooo agn !! Billiepheus meeow s back !")
+    })
+
     await app.start(Number(process.env.PORT) || 3000);
     app.logger.info("Im alive :P");
 })();
