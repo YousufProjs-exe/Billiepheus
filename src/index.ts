@@ -1,19 +1,28 @@
+
 import { App } from "@slack/bolt";
 import { config } from "dotenv";
 
 config();
 
+const token = process.env.SLACK_BOT_TOKEN;
+const signingSecret = process.env.SLACK_SIGNING_SECRET;
+
+if (!token || !signingSecret) {
+    throw new Error("Missing SLACK_BOT_TOKEN or SLACK_SIGNING_SECRET in .env");
+}
+
 const app = new App({
-    token: process.env.SLACK_BOT_TOKEN,
-    signingSecret: process.env.SLACK_SIGNING_SECRET!,
+    token,
+    signingSecret,
 });
 
 (async () => {
-    app.event('member_joined_channel', async ({ event, say}) => {
-        if (event.channel === process.env.CHANNEL_ID ) {
-            await say(`Yooooo!!! <@${event.user}> Welcome to #billiepheus :meoww:`)
+    app.event("member_joined_channel", async ({ event, say }) => {
+        if (event.channel === process.env.CHANNEL_ID) {
+            await say(`Yooooo!!! <@${event.user}> Welcome to #billiepheus :meoww:`);
         }
-    })
-    await app.start(process.env.PORT || 3000);
-    app.logger.info('Im alive :P');
+    });
+
+    await app.start(Number(process.env.PORT) || 3000);
+    app.logger.info("Im alive :P");
 })();
