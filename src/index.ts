@@ -23,6 +23,10 @@ const app = new App({
         }
     });
 
+    app.message("meow", async ({ say }) => {
+        await say("MeowwW :kitty-wow: lol ez one but u got one secret message!");
+    })
+
     await app.start(Number(process.env.PORT) || 3000);
     app.logger.info("Im alive :P");
 })();
