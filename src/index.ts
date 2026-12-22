@@ -23,13 +23,38 @@ const app = new App({
         }
     });
 
-    app.message("meow", async ({ say }) => {
-        await say("MeowwW :kitty-wow: lol ez one but u got one secret message!");
-    })
-
-    app.message("lol", async ({ say }) => {
-        await say("whats so funny !? >> i wanna listen it too !!! :cat-ok: ")
-    })
+    app.message("meow", async ({ say, message }) => {
+        const thread_ts = "thread_ts" in message && message.thread_ts
+            ? message.thread_ts
+            : message.ts;
+    
+        await say({
+            text: "MeowwW :kitty-wow: lol ez one but u got one secret message!",
+            thread_ts
+        });
+    });
+    
+    app.message("lol", async ({ say, message }) => {
+        const thread_ts = "thread_ts" in message && message.thread_ts
+            ? message.thread_ts
+            : message.ts;
+    
+        await say({
+            text: "whats so funny !? >> i wanna listen it too !!! :cat-ok:",
+            thread_ts
+        });
+    });
+    
+    app.message("cat where", async ({ say, message }) => {
+        const thread_ts = "thread_ts" in message && message.thread_ts
+            ? message.thread_ts
+            : message.ts;
+    
+        await say({
+            text: "yo im here :cat-chips:",
+            thread_ts
+        });
+    });
 
     app.command("/billiepheus", async ({ ack, respond }) => {
         await ack(); 
